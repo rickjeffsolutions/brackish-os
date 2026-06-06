@@ -1,0 +1,95 @@
+# brackish-os .gitignore
+# started this like 4 times, finally just gonna do it right
+# TODO: ask Priya why her checkout doesn't have the sensor_keys/ dir committed. lucky her
+
+# === OS garbage ===
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# === Python ===
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.env
+.venv
+venv/
+env/
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# === the three databases I keep committing by accident ===
+# JIRA-8827 — CI failed three times because of this. DREI MAL.
+*.sqlite
+*.sqlite3
+*.db
+well_readings.db
+historical_salinity.db
+# this one especially. do NOT commit this one ever
+county_sync_cache.db
+
+# === calibration secrets and sensor keys ===
+# these go in the vault now, see README section 4 (که من هنوز ننوشتم)
+sensor_keys/
+calibration_secrets/
+*.calibration
+*.sensor_key
+scada_creds.yaml
+scada_creds.yml
+scada_creds.json
+creds/
+secrets/
+*.secret
+
+# === SCADA / ICS stuff ===
+scada_config_prod.ini
+scada_config_prod.xml
+modbus_map_live.csv
+# не трогай — this connects to actual well hardware in zone 4
+zone4_override.conf
+plc_auth_tokens/
+
+# === logs, don't need these in git ===
+logs/
+*.log
+*.log.*
+sensor_readings_raw/
+ingestion_temp/
+
+# === IDE ===
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# === local dev config that has hardcoded IPs to my basement server ===
+# Tomás asked why his SCADA wouldn't connect, it was THIS. never again.
+config.local.*
+*.local.yaml
+*.local.env
+local_overrides/
+
+# === node (for the dashboard frontend, CR-2291) ===
+node_modules/
+npm-debug.log*
+.npm
+
+# === misc ===
+# waarom committed ik dit überhaupt
+*.bak
+*.tmp
+scratch/
+sandbox/
+_old/
+dump_*.sql
+export_*.csv
